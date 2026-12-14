@@ -1,0 +1,6 @@
+# Runtime requirements of the Agent Runtime source archive (deploy_and_test_all ships this file as requirements.txt
+# next to adk_agent.py). google-adk / google-genai match pyproject.toml; google-cloud-agentplatform is the version
+# whose AdkApp and sandboxes API were introspected on 2026-12-11 (docs/02 section 6).
+google-adk[antigravity,gcp]==2.15.0
+google-genai==2.34.0
+google-cloud-agentplatform[agent-engines,adk]==2.10.0

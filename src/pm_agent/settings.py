@@ -206,7 +206,8 @@ def strict_violations(settings: Settings) -> list[str]:
     return problems
 
 
-def _refuse_api_keys(env: Mapping[str, str]) -> None:
+def refuse_api_keys(env: Mapping[str, str]) -> None:
+    """Raise if an API key is configured: every entry point (``load_settings``, ``pm_agent.prd_rag`` CLIs) uses ADC."""
     if env.get("GOOGLE_API_KEY") or env.get("GEMINI_API_KEY"):
         raise ConfigurationError(
             "GOOGLE_API_KEY/GEMINI_API_KEY are forbidden: use Gemini Enterprise Agent Platform via "
@@ -243,7 +244,7 @@ def _enforce_strict(settings: Settings) -> None:
 def load_settings(path: Path | None = None, environ: Mapping[str, str] | None = None) -> Settings:
     """Load, override from the environment, validate, and enforce stage/prod strictness."""
     env = os.environ if environ is None else environ
-    _refuse_api_keys(env)
+    refuse_api_keys(env)
     config_path = path or Path(env.get("PM_AGENT_CONFIG", str(DEFAULT_CONFIG_PATH)))
     with config_path.open(encoding="utf-8") as handle:
         data: dict[str, Any] = yaml.safe_load(handle) or {}

@@ -46,6 +46,10 @@ gcp = [                            # deployed images (pip install ".[gcp]"); cod
   "google-cloud-kms>=3.0",         # KmsSigner (verifier reports, approval tokens)
   "google-cloud-dlp>=3.20",        # SdpRedactor (Sensitive Data Protection)
 ]
+prd-rag = [                        # pm_agent.prd_rag sample (GCS, Discovery Engine and agentplatform come with google-adk[gcp])
+  "google-adk[antigravity]==2.15.0",  # AntigravityAgent for prd_rag.adk_agent (google-antigravity>=0.1.7,<0.2)
+  "extract-msg>=0.48,<1",          # Outlook .msg parsing in prd_rag.rag_ingester (API not introspected, docs/02 §6)
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pm_agent"]   # non-Python package data (e.g. a2ui/catalogs/*.json) is included automatically
@@ -87,7 +91,9 @@ plugins = ["pydantic.mypy"]
 warn_unused_ignores = false
 
 [[tool.mypy.overrides]]
-module = ["a2ui.*", "rfc8785", "mcp.*", "google.adk.*", "a2a.*", "yaml", "jsonschema.*", "uvicorn.*"]
+module = ["a2ui.*", "rfc8785", "mcp.*", "google.adk.*", "a2a.*", "yaml", "jsonschema.*", "uvicorn.*",
+          "google.antigravity", "google.antigravity.*", "agentplatform", "agentplatform.*", "extract_msg",
+          "requests", "requests.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

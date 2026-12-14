@@ -107,10 +107,11 @@ SLB/
 │   ├── connectors/ mcp_servers/       ← source connectors, MCP read/write servers
 │   ├── a2ui/                          ← A2UI v1.0 surfaces + SLB catalog
 │   ├── workbench/ renderer/ event_gateway/ jobs/   ← BFF, Figma renderer, webhook gateway, CronJobs
+│   ├── prd_rag/                       ← multimodal RAG + PRD agent sample (ingester, ADK agent, deploy) — deploy/prd_rag/README.md
 │   └── runtime.py · serve.py          ← composition root · container dispatcher
 ├── tests/                             ← unit/ contract/ component/ (no network, no LLM)
 ├── evals/                             ← E1–E8 suites, S1–S7 stubs, offline baseline
-├── infra/terraform/ · deploy/         ← IaC modules + envs · Dockerfile, k8s, Agent Runtime notes
+├── infra/terraform/ · deploy/         ← IaC modules + envs · Dockerfile, k8s, Agent Runtime notes, prd_rag guide
 ├── tools/                             ← policy lint (CI gate 1), placeholder registry generator
 ├── 20261011_PM_Agent_Requirements.md  ← source requirements (input)
 └── shared_files/                      ← SLB corpus (git-ignored: customer names / PII)

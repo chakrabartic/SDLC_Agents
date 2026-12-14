@@ -31,7 +31,8 @@ ENTRY_POINTS = frozenset({"pm_agent.core_app", "pm_agent.ingestion_app", "pm_age
                           "pm_agent.workbench.app"})
 
 LLM_SIDE_PACKAGES = ("pm_agent.agents", "pm_agent.workflows")
-LLM_SIDE_MODULES = ("pm_agent.ports", "pm_agent.core_app.agent", "pm_agent.ingestion_app.agent")
+LLM_SIDE_MODULES = ("pm_agent.ports", "pm_agent.core_app.agent", "pm_agent.ingestion_app.agent",
+                    "pm_agent.prd_rag.adk_agent")
 # ADR-003 / docs/07 H-1, H-3: code that hosts LLM nodes never loads token minting, write servers, the commit executor
 # or the composition root that wires them.
 WRITE_SIDE = frozenset({

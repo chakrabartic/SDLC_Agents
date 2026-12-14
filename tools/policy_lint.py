@@ -31,7 +31,8 @@ RULES: list[tuple[str, re.Pattern[str], str, tuple[str, ...]]] = [
 
 # Architecture rules (ADR-003, docs/07 H-1/H-3): code that hosts LLM nodes never touches signing material, write
 # servers or approval decisions. (rule id, regex, explanation, path prefixes the rule applies to)
-LLM_SIDE = ("src/pm_agent/agents/", "src/pm_agent/workflows/", "src/pm_agent/core_app/", "src/pm_agent/ingestion_app/")
+LLM_SIDE = ("src/pm_agent/agents/", "src/pm_agent/workflows/", "src/pm_agent/core_app/", "src/pm_agent/ingestion_app/",
+            "src/pm_agent/prd_rag/adk_agent.py")
 SCOPED_RULES: list[tuple[str, re.Pattern[str], str, tuple[str, ...]]] = [
     ("PL007", re.compile(r"\bmint_token\b|\bLocalEcdsaSigner\b|\bKmsSigner\b|token_signer"),
      "LLM-side modules may not hold or use signing material (H-3).", LLM_SIDE),
